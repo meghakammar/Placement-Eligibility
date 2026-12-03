@@ -1,28 +1,22 @@
-
-import java.util.HashSet;
-import java.util.Set;
-
 public class Candidate {
+    private String name;
+    private double percentage;
+    private int backlogs;
+    private int graduationYear;
+    private String[] skills;
 
-    private final String name;
-    private final double percentage;
-    private final int backlogs;
-    private final int graduationYear;
-    private final Set<String> skills;
-
-    public Candidate(String name, double percentage, int backlogs, int graduationYear, Set<String> skills) {
+    public Candidate(
+        String name,
+        double percentage,
+        int backlogs,
+        int graduationYear,
+        String[] skills
+    ) {
         this.name = name;
         this.percentage = percentage;
         this.backlogs = backlogs;
         this.graduationYear = graduationYear;
-        this.skills = new HashSet<>();
-        if (skills != null) {
-            for (String skill : skills) {
-                if (skill != null && !skill.trim().isEmpty()) {
-                    this.skills.add(skill.trim().toLowerCase());
-                }
-            }
-        }
+        this.skills = skills;
     }
 
     public String getName() {
@@ -41,14 +35,12 @@ public class Candidate {
         return graduationYear;
     }
 
-    public Set<String> getSkills() {
-        return new HashSet<>(skills);
-    }
-
-    public boolean hasSkill(String skill) {
-        if (skill == null) {
-            return false;
+    public boolean hasSkill(String requiredSkill) {
+        for (int i = 0; i < skills.length; i++) {
+            if (skills[i].equalsIgnoreCase(requiredSkill)) {
+                return true;
+            }
         }
-        return skills.contains(skill.trim().toLowerCase());
+        return false;
     }
 }

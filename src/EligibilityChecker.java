@@ -1,10 +1,18 @@
-
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class EligibilityChecker {
 
     private final List<EligibilityRule> rules;
+
+    public EligibilityChecker() {
+        this(Arrays.asList(
+            new PercentageRule(),
+            new BacklogRule(),
+            new GraduationYearRule()
+        ));
+    }
 
     public EligibilityChecker(List<EligibilityRule> rules) {
         this.rules = new ArrayList<>(rules);
@@ -73,5 +81,14 @@ public class EligibilityChecker {
         }
 
         return new EligibilityReport(candidate, job, outcomes, allPassed);
+    }
+
+    public boolean evaluate(Candidate candidate, Job job) {
+        EligibilityReport report = checkEligibility(candidate, job);
+        for (RuleOutcome outcome : report.getOutcomes()) {
+            String status = outcome.isPassed() ? "PASS" : "FAIL";
+            System.out.println(outcome.getRuleName() + " : " + status);
+        }
+        return report.isEligible();
     }
 }

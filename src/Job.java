@@ -11,6 +11,10 @@ public class Job {
     private final int requiredGraduationYear;
     private final Set<String> requiredSkills;
 
+        public Job(String company, String role, double minPercentage, int maxBacklogs, int requiredGraduationYear) {
+        this(company, role, minPercentage, maxBacklogs, requiredGraduationYear, null);
+    }
+
     public Job(
             String company,
             String role,

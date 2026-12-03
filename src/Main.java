@@ -4,47 +4,57 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        // Hardcoded Job Requirements (Infosys - Java Developer)
-        String company = "Infosys";
-        String role = "JavaDeveloper";
-        double minPercentage = 65.0;
-        int maxBacklogs = 0;
-        int reqGradYear = 2026;
-
-        // Read Candidate Details
-        System.out.print("Enter Candidate Name: ");
-        String name = scanner.nextLine();
-
-        System.out.print("Enter Percentage: ");
+        String name = scanner.next();
         double percentage = scanner.nextDouble();
-
-        System.out.print("Enter Backlogs: ");
         int backlogs = scanner.nextInt();
+        int graduationYear = scanner.nextInt();
 
-        System.out.print("Enter Graduation Year: ");
-        int gradYear = scanner.nextInt();
+        int skillCount = scanner.nextInt();
+        String[] skills = new String[skillCount];
 
-        // Evaluate Rules
-        boolean percentagePass = percentage >= minPercentage;
-        boolean backlogsPass = backlogs <= maxBacklogs;
-        boolean gradYearPass = gradYear == reqGradYear;
+        for (int i = 0; i < skillCount; i++) {
+            skills[i] = scanner.next();
+        }
 
-        boolean isEligible = percentagePass && backlogsPass && gradYearPass;
+        Candidate candidate = new Candidate(
+            name,
+            percentage,
+            backlogs,
+            graduationYear,
+            skills
+        );
 
-        // Display Output
-        System.out.println("\n==========================================");
+        Job job = new Job(
+            "Infosys",
+            "Java Developer",
+            65.0,
+            0,
+            2026
+        );
+
+        EligibilityChecker checker = new EligibilityChecker();
+
+        System.out.println("====================================");
         System.out.println("PLACEMENT ELIGIBILITY RESULT");
-        System.out.println("==========================================");
-        System.out.println("Candidate : " + name);
-        System.out.println("Company   : " + company);
-        System.out.println("Role      : " + role);
+        System.out.println("====================================");
         System.out.println();
-        System.out.println("Percentage      : " + (percentagePass ? "PASS" : "FAIL"));
-        System.out.println("Backlogs        : " + (backlogsPass ? "PASS" : "FAIL"));
-        System.out.println("Graduation Year : " + (gradYearPass ? "PASS" : "FAIL"));
+
+        System.out.println("Candidate : " + candidate.getName());
+        System.out.println("Company   : " + job.getCompany());
+        System.out.println("Role      : " + job.getRole());
         System.out.println();
-        System.out.println("Final Result : " + (isEligible ? "ELIGIBLE" : "NOT ELIGIBLE"));
-        System.out.println("==========================================");
+
+        boolean eligible = checker.evaluate(candidate, job);
+
+        System.out.println();
+
+        if (eligible) {
+            System.out.println("Final Result : ELIGIBLE");
+        } else {
+            System.out.println("Final Result : NOT ELIGIBLE");
+        }
+
+        System.out.println("====================================");
 
         scanner.close();
     }
