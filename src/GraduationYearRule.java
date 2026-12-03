@@ -1,13 +1,12 @@
 
 public class GraduationYearRule extends EligibilityRule {
 
-    @Override
-    public String getRuleName() {
-        return "Graduation Year";
+    public GraduationYearRule() {
+        super("Graduation Year");
     }
 
     @Override
-    public boolean check(Candidate candidate, Job job) {
+    public boolean evaluate(Candidate candidate, Job job) {
         return candidate.getGraduationYear() == job.getRequiredGraduationYear();
     }
 }
